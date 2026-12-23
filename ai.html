@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="دستیار هوشمند روتین آپ؛ مربی شخصی و دستیار عمومی شما برای برنامه‌ریزی و رشد."
+    />
+    <meta name="theme-color" content="#111318" />
+
+    <title>هوش مصنوعی | روتین آپ</title>
+
+    <link rel="stylesheet" href="css/ai.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="ai-header">
+      <a href="index.html" class="logo">
+        <img src="imags/logop.png" alt="روتین آپ" />
+      </a>
+
+      <div class="header-actions">
+        <a href="pro.html" class="pro-link">
+          <span>PRO</span>
+        </a>
+      </div>
+    </header>
+    <!-- Main -->
+    <main class="ai-container">
+      <!-- Welcome -->
+      <section class="ai-welcome">
+        <span class="ai-label">ROUTIN AI</span>
+
+        <h1>سلام! چطور می‌تونم کمکت کنم؟</h1>
+
+        <p>
+          من همراه هوشمند تو هستم؛ از برنامه‌ریزی و ساخت روتین تا پاسخ به سؤالات
+          و حل مسائل روزمره.
+        </p>
+      </section>
+
+      <!-- AI Modes -->
+      <section class="ai-modes">
+        <button class="mode-card active" type="button" data-mode="coach">
+          <span class="mode-icon">◎</span>
+
+          <span class="mode-content">
+            <strong>مربی شخصی</strong>
+            <small>برنامه‌ریزی، هدف‌گذاری و مدیریت زمان</small>
+          </span>
+        </button>
+
+        <button class="mode-card" type="button" data-mode="general">
+          <span class="mode-icon">✦</span>
+
+          <span class="mode-content">
+            <strong>دستیار عمومی</strong>
+            <small>پاسخ به سؤالات و کمک در موضوعات مختلف</small>
+          </span>
+        </button>
+      </section>
+
+      <!-- Chat -->
+      <section class="chat-section">
+        <div class="chat-header">
+          <div>
+            <span class="online-status"></span>
+            <strong id="chat-mode-title">مربی شخصی</strong>
+          </div>
+
+          <button type="button" id="new-chat-btn" class="new-chat-btn">
+            + گفتگوی جدید
+          </button>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="ai-message">
+            <div class="message-avatar">AI</div>
+
+            <div class="message-content">
+              <strong>دستیار روتین آپ</strong>
+
+              <p>
+                خوش اومدی! من آماده‌ام کمکت کنم تا برنامه‌ریزی بهتری داشته باشی
+                و به هدف‌هات نزدیک‌تر بشی. دوست داری از کجا شروع کنیم؟
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message Input -->
+        <form class="chat-input-area" id="chat-form">
+          <textarea
+            id="message-input"
+            placeholder="پیامت رو اینجا بنویس..."
+            rows="1"
+            required
+          ></textarea>
+
+          <button type="submit" id="send-btn" aria-label="ارسال پیام">
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M22 2 11 13" />
+              <path d="m22 2-7 20-4-9-9-4Z" />
+            </svg>
+          </button>
+        </form>
+
+        <p class="chat-disclaimer">
+          پاسخ‌های هوش مصنوعی ممکن است همیشه دقیق نباشند.
+        </p>
+      </section>
+    </main>
+    <!-- Bottom Navigation -->
+    <nav aria-label="منوی اصلی">
+      <ul>
+        <!-- زنده -->
+        <li>
+          <a href="live.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+
+            <span>زنده</span>
+          </a>
+        </li>
+
+        <!-- مربی -->
+        <li>
+          <a href="ai.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="12" rx="3" />
+              <path d="M12 8V4" />
+              <path d="M9 4h6" />
+              <circle cx="9" cy="14" r="1" />
+              <circle cx="15" cy="14" r="1" />
+              <path d="M9 17h6" />
+            </svg>
+
+            <span>مربی</span>
+          </a>
+        </li>
+
+        <!-- روتین -->
+        <li>
+          <a href="index.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 11h18" />
+              <path d="m9 16 2 2 4-4" />
+            </svg>
+
+            <span>روتین</span>
+          </a>
+        </li>
+
+        <!-- یادداشت -->
+        <li>
+          <a href="notes.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11" />
+              <path d="M8 8h4M8 12h3" />
+              <path d="M16 5l3 3" />
+              <path d="m14 18 6.5-6.5a2.1 2.1 0 0 0-3-3L11 15l-1 4z" />
+            </svg>
+
+            <span>یادداشت</span>
+          </a>
+        </li>
+
+        <!-- پروفایل -->
+        <li>
+          <a href="profile.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="5" />
+              <path d="M20 21a8 8 0 0 0-16 0" />
+            </svg>
+
+            <span>پروفایل</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <script src="js/ai.js"></script>
+  </body>
+</html>

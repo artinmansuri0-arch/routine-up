@@ -1,0 +1,1227 @@
+/* =========================================
+   ROUTINE UP - INDEX PAGE
+   Dark & Champagne Theme
+========================================= */
+
+/* 1. COLORS */
+
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --bg: #111318;
+  --card: #232936;
+  --hover: #2b313e;
+  --line: #343b48;
+  --text: #e8e6e1;
+  --muted: #a4a7ae;
+  --gold: #d6b98c;
+  --gold-h: #c7a875;
+  --on-gold: #191d25;
+
+  --container: 960px;
+}
+
+/* 2. RESET & GENERAL */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  padding-bottom: calc(115px + env(safe-area-inset-bottom));
+
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  line-height: 1.8;
+  color: var(--text);
+
+  background:
+    radial-gradient(circle at 85% 0%, rgb(214 185 140 / 6%), transparent 35%),
+    var(--bg);
+
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.top,
+main {
+  width: min(calc(100% - 32px), var(--container));
+  margin-inline: auto;
+}
+
+/* 3. HEADER */
+
+.top {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo a {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: auto;
+  height: 40px;
+  max-width: 130px;
+  object-fit: contain;
+}
+
+/* PRO */
+
+.pro a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 13px;
+
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.pro a svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pro a:hover {
+  color: var(--on-gold);
+  background: var(--gold);
+}
+
+/* LOGIN */
+
+.login {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.login a {
+  display: inline-block;
+  padding: 7px 0;
+  transition: color 0.2s ease;
+}
+
+.login a:hover {
+  color: var(--text);
+}
+
+/* 4. MAIN */
+
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 5. HERO */
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: clamp(32px, 6vw, 58px) 0 38px;
+}
+
+.mtn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mtn h1 {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.mtn > p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* DATE & TIME */
+
+.date-time {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.date-time .date {
+  color: var(--muted);
+}
+
+.date-time .time {
+  color: var(--gold);
+  direction: ltr;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 6. PROGRESS RING */
+
+.rang {
+  --progress: 0%;
+
+  position: relative;
+  flex-shrink: 0;
+
+  width: clamp(125px, 25vw, 180px);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(closest-side, var(--bg) 84%, transparent 85%),
+    conic-gradient(from -90deg, var(--gold) var(--progress), var(--line) 0);
+
+  box-shadow:
+    0 0 0 1px rgb(214 185 140 / 10%),
+    0 0 25px rgb(214 185 140 / 7%);
+}
+
+.progress-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.progress-content strong {
+  color: var(--text);
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.progress-content small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* 7. QUICK ACCESS CARDS */
+
+.information {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 55px;
+}
+
+.info-item {
+  min-width: 0;
+  min-height: 145px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  padding: 16px 8px;
+
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+
+  text-align: center;
+  user-select: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.info-item svg {
+  width: 29px;
+  height: 29px;
+  color: var(--text);
+}
+
+.info-item span {
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.info-item:hover {
+  background: var(--hover);
+}
+
+.info-item.start {
+  color: var(--on-gold);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.info-item.start svg {
+  color: var(--on-gold);
+}
+
+.info-item.start:hover {
+  background: var(--gold-h);
+}
+
+/* 8. ROUTINE DASHBOARD */
+
+.routine-dashboard {
+  margin-bottom: 30px;
+}
+
+.routine-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.routine-dashboard-header h2 {
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+#routine-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* CREATE BUTTON */
+
+.create-routine-btn {
+  width: 100%;
+  min-height: 62px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 13px 20px;
+
+  color: var(--on-gold);
+  background: var(--gold);
+  border: 0;
+  border-radius: 16px;
+
+  font-size: 1.05rem;
+  font-weight: 800;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.create-routine-btn:hover {
+  background: var(--gold-h);
+  transform: translateY(-2px);
+}
+
+.create-routine-btn:active {
+  transform: scale(0.98);
+}
+
+/* ROUTINE LIST */
+
+.routine-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.routine-list:empty::before {
+  content: "هنوز روتینی نساخته‌ای. اولین روتینت را ایجاد کن.";
+
+  min-height: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.routine-card {
+  min-width: 0;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.routine-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.routine-card-title {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.routine-card-title h3 {
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+
+.routine-type-badge {
+  color: var(--gold);
+  font-size: 0.75rem;
+}
+
+.delete-routine {
+  padding: 7px 12px;
+  color: var(--muted);
+  background: var(--hover);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 0.8rem;
+}
+
+.delete-routine:hover {
+  color: #e6a3a3;
+  border-color: #9c6262;
+}
+
+.routine-card-info {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* نمایش روزهای ذخیره‌شده روی کارت */
+
+.routine-card-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.routine-card-days span {
+  padding: 4px 9px;
+  color: var(--gold);
+  background: var(--hover);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.72rem;
+}
+
+/* 9. ROUTINE MODAL */
+
+.routine-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  overflow-y: auto;
+  padding: 16px;
+
+  background: rgb(0 0 0 / 75%);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.routine-modal.open {
+  display: flex;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.routine-modal-content {
+  position: relative;
+  width: min(100%, 480px);
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 28px 30px;
+
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+
+  box-shadow: 0 20px 55px rgb(0 0 0 / 40%);
+
+  animation: modal-in 0.22s ease;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MODAL TITLE */
+
+.routine-modal-content h2 {
+  margin-bottom: 22px;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+/* CLOSE BUTTON */
+
+.routine-modal-close {
+  position: absolute;
+  top: 10px;
+  left: 13px;
+
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--muted);
+  background: transparent;
+  border-radius: 9px;
+
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.routine-modal-close:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+/* 10. ROUTINE FORM */
+
+#routine-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+#routine-form > label {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ROUTINE NAME */
+
+#routine-name {
+  width: 100%;
+  min-height: 56px;
+  padding: 11px 15px;
+
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  text-align: right;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#routine-name::placeholder {
+  color: var(--muted);
+}
+
+#routine-name:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(214 185 140 / 10%);
+}
+
+/* 11. ROUTINE TYPE */
+
+.routine-options {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  border: 0;
+}
+
+.routine-option {
+  position: relative;
+  min-width: 0;
+  display: block;
+}
+
+.routine-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.routine-option-content {
+  min-height: 68px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 10px;
+
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.routine-option-content:hover {
+  background: var(--hover);
+}
+
+.routine-option input:checked + .routine-option-content {
+  color: var(--gold);
+  background: var(--hover);
+  border-color: var(--gold);
+}
+
+.routine-option input:focus-visible + .routine-option-content {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 12. WEEKLY DAYS */
+
+.weekly-days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+
+  padding: 12px 0 2px;
+  border: 0;
+}
+
+.weekly-days legend {
+  grid-column: 1 / -1;
+  width: 100%;
+
+  margin-bottom: 5px;
+  color: var(--text);
+
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.week-day {
+  position: relative;
+  min-width: 0;
+}
+
+.week-day input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.week-day span {
+  min-height: 40px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 7px 4px;
+
+  color: var(--muted);
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-size: 0.78rem;
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.week-day span:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.week-day input:checked + span {
+  color: var(--on-gold);
+  background: var(--gold);
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+.week-day input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 13. SAVE & CANCEL */
+
+.save-routine-btn {
+  width: 100%;
+  min-height: 58px;
+
+  margin-top: 5px;
+  padding: 12px;
+
+  color: var(--on-gold);
+  background: var(--gold);
+
+  border: 0;
+  border-radius: 14px;
+
+  font-size: 1.05rem;
+  font-weight: 800;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.save-routine-btn:hover {
+  background: var(--gold-h);
+}
+
+.save-routine-btn:active {
+  transform: scale(0.98);
+}
+
+.cancel-routine-btn {
+  align-self: flex-end;
+  padding: 4px 0;
+
+  color: var(--muted);
+  background: transparent;
+
+  font-size: 0.88rem;
+  transition: color 0.2s ease;
+}
+
+.cancel-routine-btn:hover {
+  color: var(--text);
+}
+
+#routine-feedback {
+  min-height: 0;
+  color: #d99b9b;
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+/* 14. BOTTOM NAVIGATION */
+
+nav {
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(calc(100% - 32px), 700px);
+  padding: 7px;
+
+  z-index: 50;
+
+  background: rgb(35 41 54 / 96%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+
+  box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+nav ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px;
+}
+
+nav li {
+  min-width: 0;
+}
+
+nav a {
+  min-height: 62px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+
+  padding: 5px 2px;
+
+  color: var(--muted);
+  border-radius: 16px;
+
+  font-size: 0.74rem;
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+nav a svg {
+  width: 24px;
+  height: 24px;
+}
+
+nav a:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+nav a[aria-current="page"] {
+  color: var(--gold);
+  background: var(--hover);
+  font-weight: 800;
+}
+
+/* 15. TABLET */
+
+@media (max-width: 800px) {
+  .hero {
+    gap: 20px;
+  }
+
+  .rang {
+    width: 145px;
+  }
+
+  .mtn h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* 16. MOBILE */
+
+@media (max-width: 600px) {
+  .top,
+  main {
+    width: calc(100% - 32px);
+  }
+
+  .top {
+    min-height: 76px;
+    gap: 8px;
+  }
+
+  .logo-section {
+    gap: 9px;
+  }
+
+  .logo img {
+    height: 34px;
+  }
+
+  .pro a {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+  }
+
+  .login {
+    font-size: 0.82rem;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    padding: 34px 0 30px;
+    text-align: center;
+  }
+
+  .mtn {
+    width: 100%;
+    align-items: center;
+  }
+
+  .mtn h1 {
+    margin-top: 8px;
+    font-size: 2.35rem;
+  }
+
+  .mtn > p {
+    margin-top: 7px;
+    font-size: 0.9rem;
+  }
+
+  .date-time {
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+
+  .rang {
+    width: 142px;
+  }
+
+  .information {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    margin: 18px 0 42px;
+  }
+
+  .info-item {
+    min-height: 125px;
+    border-radius: 20px;
+  }
+
+  .info-item svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .info-item span {
+    font-size: 0.9rem;
+  }
+
+  .routine-dashboard-header h2 {
+    font-size: 1.15rem;
+  }
+
+  .create-routine-btn {
+    min-height: 58px;
+    font-size: 1rem;
+  }
+
+  .routine-modal {
+    padding: 14px;
+  }
+
+  .routine-modal-content {
+    width: min(100%, 440px);
+    padding: 26px 21px 22px;
+    border-radius: 21px;
+  }
+
+  .routine-modal-content h2 {
+    margin-bottom: 19px;
+    font-size: 1.25rem;
+  }
+
+  #routine-name {
+    min-height: 53px;
+    font-size: 0.9rem;
+  }
+
+  .routine-option-content {
+    min-height: 62px;
+    font-size: 0.88rem;
+  }
+
+  .weekly-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .week-day span {
+    min-height: 38px;
+    font-size: 0.73rem;
+  }
+
+  .save-routine-btn {
+    min-height: 54px;
+    font-size: 1rem;
+  }
+
+  nav {
+    width: calc(100% - 24px);
+    padding: 6px;
+  }
+
+  nav a {
+    min-height: 59px;
+    font-size: 0.7rem;
+  }
+
+  nav a svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+/* 17. SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .routine-modal-content {
+    padding: 24px 16px 20px;
+  }
+
+  .weekly-days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .week-day span {
+    font-size: 0.75rem;
+  }
+
+  .info-item {
+    min-height: 112px;
+  }
+
+  nav a {
+    font-size: 0.66rem;
+  }
+}
+
+/* 18. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* پیام خالی روتین‌ها */
+.routine-empty-state {
+  width: 100%;
+  min-height: 140px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: transparent;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* پیام موفقیت */
+.routine-success-message {
+  position: fixed;
+  z-index: 100;
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--gold);
+  text-align: center;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 25px #0005;
+}
+
+/* کارت روتین */
+.routine-card {
+  width: 100%;
+  padding: 18px;
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.routine-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.routine-card-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.routine-card-title h3 {
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+
+.routine-type-badge,
+.routine-day {
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--hover);
+  color: var(--gold);
+  font-size: 0.75rem;
+}
+
+.routine-card-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.routine-card-info {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.delete-routine {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.delete-routine:hover {
+  border-color: #d99b9b;
+  color: #d99b9b;
+}

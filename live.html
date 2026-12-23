@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="فعالیت‌هایت را با جامعه روتین آپ به اشتراک بگذار و همراه پیدا کن."
+    />
+    <meta name="theme-color" content="#111318" />
+    <title>زنده | روتین آپ</title>
+
+    <link rel="stylesheet" href="css/live.css" />
+  </head>
+
+  <body>
+    <main class="live-page">
+      <!-- سربرگ -->
+      <header class="live-header">
+        <div>
+          <h1>زنده</h1>
+          <p>با هم شروع کنیم، با هم ادامه بدیم.</p>
+        </div>
+
+        <div class="live-status">
+          <span class="status-dot"></span>
+          <span>جامعه روتین آپ</span>
+        </div>
+      </header>
+
+      <!-- ساخت فعالیت -->
+      <section class="create-post">
+        <div class="create-post-heading">
+          <div class="heading-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </div>
+
+          <div>
+            <h2>امروز چه کار کردی؟</h2>
+            <p>یک قدم از مسیرت را با دیگران به اشتراک بگذار.</p>
+          </div>
+        </div>
+
+        <form id="post-form">
+          <label for="post-title">عنوان فعالیت</label>
+          <input
+            type="text"
+            id="post-title"
+            maxlength="70"
+            placeholder="مثلاً امروز ۳۰ دقیقه مطالعه کردم"
+            required
+          />
+
+          <label for="post-content">توضیحات</label>
+          <textarea
+            id="post-content"
+            rows="3"
+            maxlength="500"
+            placeholder="از تجربه یا پیشرفت امروزت بگو..."
+            required
+          ></textarea>
+
+          <div class="post-form-footer">
+            <label class="category-select-label" for="post-category">
+              <span>دسته‌بندی</span>
+              <select id="post-category">
+                <option value="یادگیری">یادگیری</option>
+                <option value="ورزش">ورزش</option>
+                <option value="مطالعه">مطالعه</option>
+                <option value="کار و بیزینس">کار و بیزینس</option>
+                <option value="زندگی شخصی">زندگی شخصی</option>
+                <option value="سایر">سایر</option>
+              </select>
+            </label>
+
+            <label class="invite-option">
+              <input type="checkbox" id="post-invite" />
+              <span>دعوت به همراهی</span>
+            </label>
+          </div>
+
+          <div class="post-submit-row">
+            <p id="post-feedback" aria-live="polite"></p>
+            <button type="submit" class="publish-btn">
+              انتشار فعالیت
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 14 0M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- فهرست فعالیت‌ها -->
+      <section class="community-section">
+        <div class="section-heading">
+          <div>
+            <h2>فعالیت‌های جامعه</h2>
+            <p>قدم‌هایی که امروز با هم برداشتیم.</p>
+          </div>
+
+          <span id="post-count">۰ فعالیت</span>
+        </div>
+
+        <div class="posts-list" id="posts-list" aria-live="polite">
+          <!-- فعالیت‌ها با JavaScript ساخته می‌شوند -->
+        </div>
+      </section>
+    </main>
+
+    <nav aria-label="منوی اصلی">
+      <ul>
+        <!-- زنده -->
+        <li>
+          <a href="live.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+
+            <span>زنده</span>
+          </a>
+        </li>
+
+        <!-- مربی -->
+        <li>
+          <a href="ai.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="12" rx="3" />
+              <path d="M12 8V4" />
+              <path d="M9 4h6" />
+              <circle cx="9" cy="14" r="1" />
+              <circle cx="15" cy="14" r="1" />
+              <path d="M9 17h6" />
+            </svg>
+
+            <span>مربی</span>
+          </a>
+        </li>
+
+        <!-- روتین -->
+        <li>
+          <a href="index.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 11h18" />
+              <path d="m9 16 2 2 4-4" />
+            </svg>
+
+            <span>روتین</span>
+          </a>
+        </li>
+
+        <!-- یادداشت -->
+        <li>
+          <a href="notes.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11" />
+              <path d="M8 8h4M8 12h3" />
+              <path d="M16 5l3 3" />
+              <path d="m14 18 6.5-6.5a2.1 2.1 0 0 0-3-3L11 15l-1 4z" />
+            </svg>
+
+            <span>یادداشت</span>
+          </a>
+        </li>
+
+        <!-- پروفایل -->
+        <li>
+          <a href="profile.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="5" />
+              <path d="M20 21a8 8 0 0 0-16 0" />
+            </svg>
+
+            <span>پروفایل</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <script src="js/live.js"></script>
+  </body>
+</html>

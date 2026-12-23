@@ -1,0 +1,943 @@
+/* =========================================
+   ROUTINE UP - LIVE PAGE
+   Dark & Champagne Theme
+========================================= */
+
+/* 1. COLORS & FONT */
+
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --bg: #111318;
+  --card: #232936;
+  --hover: #2b313e;
+  --line: #343b48;
+
+  --text: #e8e6e1;
+  --muted: #a4a7ae;
+
+  --gold: #d6b98c;
+  --gold-h: #c7a875;
+  --on-gold: #191d25;
+
+  --container: 960px;
+}
+
+/* 2. RESET & GENERAL */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  padding-bottom: calc(115px + env(safe-area-inset-bottom));
+
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  line-height: 1.8;
+  color: var(--text);
+
+  background:
+    radial-gradient(circle at 85% 0%, rgb(214 185 140 / 6%), transparent 35%),
+    var(--bg);
+
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 3. MAIN CONTAINER */
+
+.live-page {
+  width: min(calc(100% - 32px), var(--container));
+  margin-inline: auto;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* 4. LIVE HEADER */
+
+.live-header {
+  min-height: 115px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 25px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.live-header h1 {
+  color: var(--text);
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.live-header p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 13px;
+
+  color: var(--gold);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--gold);
+
+  box-shadow: 0 0 10px rgb(214 185 140 / 45%);
+}
+
+/* 5. CREATE POST CARD */
+
+.create-post {
+  margin-top: 28px;
+  padding: 25px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+
+  box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
+}
+
+/* CREATE POST HEADING */
+
+.create-post-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+.heading-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--on-gold);
+  background: var(--gold);
+  border-radius: 15px;
+}
+
+.heading-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.create-post-heading h2 {
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.create-post-heading p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* 6. POST FORM */
+
+#post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#post-form > label {
+  margin-top: 5px;
+
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* INPUT & TEXTAREA */
+
+#post-title,
+#post-content {
+  width: 100%;
+  padding: 13px 15px;
+
+  color: var(--text);
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  text-align: right;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#post-title {
+  min-height: 54px;
+}
+
+#post-content {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.9;
+}
+
+#post-title::placeholder,
+#post-content::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+#post-title:focus,
+#post-content:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(214 185 140 / 10%);
+}
+
+/* 7. FORM FOOTER */
+
+.post-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 7px;
+}
+
+/* CATEGORY SELECT */
+
+.category-select-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#post-category {
+  min-height: 40px;
+  min-width: 145px;
+
+  padding: 6px 12px;
+
+  color: var(--text);
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 0.83rem;
+  cursor: pointer;
+  outline: none;
+
+  transition: border-color 0.2s ease;
+}
+
+#post-category:focus {
+  border-color: var(--gold);
+}
+
+#post-category option {
+  color: var(--text);
+  background: var(--card);
+}
+
+/* INVITE OPTION */
+
+.invite-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--muted);
+  font-size: 0.85rem;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.invite-option input {
+  width: 17px;
+  height: 17px;
+
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.invite-option input:checked + span {
+  color: var(--gold);
+}
+
+/* 8. PUBLISH BUTTON */
+
+.post-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 12px;
+}
+
+#post-feedback {
+  min-height: 24px;
+
+  color: #d99b9b;
+  font-size: 0.82rem;
+}
+
+.publish-btn {
+  min-height: 49px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 10px 22px;
+
+  color: var(--on-gold);
+  background: var(--gold);
+
+  border: 0;
+  border-radius: 12px;
+
+  font-size: 0.9rem;
+  font-weight: 800;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.publish-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.publish-btn:hover {
+  background: var(--gold-h);
+  transform: translateY(-2px);
+}
+
+.publish-btn:active {
+  transform: scale(0.97);
+}
+
+/* 9. COMMUNITY SECTION */
+
+.community-section {
+  margin: 42px 0 30px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.section-heading p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#post-count {
+  padding: 5px 12px;
+
+  color: var(--gold);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* 10. POSTS LIST */
+
+.posts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+
+/* EMPTY STATE */
+
+.posts-list:empty::before {
+  content: "هنوز فعالیتی منتشر نشده است. اولین قدم را تو بردار!";
+
+  min-height: 145px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 22px;
+
+  color: var(--muted);
+  background: transparent;
+
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* 11. POST CARDS
+   برای کارت‌هایی که JavaScript با کلاس post-card می‌سازد.
+*/
+
+.post-card,
+.posts-list article {
+  min-width: 0;
+  padding: 20px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.post-card:hover,
+.posts-list article:hover {
+  border-color: rgb(214 185 140 / 35%);
+}
+
+/* POST CARD HEADER */
+
+.post-card-header,
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+/* USER INFORMATION */
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.post-user-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--gold);
+  background: var(--hover);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.post-user-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-user-info strong {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.post-date {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* CATEGORY BADGE */
+
+.post-category,
+.post-card-category {
+  width: fit-content;
+
+  padding: 4px 10px;
+
+  color: var(--gold);
+  background: var(--hover);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* POST CONTENT */
+
+.post-card h3,
+.post-title {
+  margin-bottom: 7px;
+
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.post-card p,
+.post-content {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+/* INVITATION BADGE */
+
+.post-invite {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 15px;
+  padding: 5px 11px;
+
+  color: var(--gold);
+  background: rgb(214 185 140 / 7%);
+  border: 1px solid rgb(214 185 140 / 22%);
+  border-radius: 9px;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* POST FOOTER */
+
+.post-card-footer,
+.post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 16px;
+  padding-top: 13px;
+
+  border-top: 1px solid var(--line);
+}
+
+/* 12. BOTTOM NAVIGATION */
+
+nav {
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(calc(100% - 32px), 700px);
+  padding: 7px;
+
+  z-index: 50;
+
+  background: rgb(35 41 54 / 96%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+
+  box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+nav ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px;
+
+  list-style: none;
+}
+
+nav li {
+  min-width: 0;
+}
+
+nav a {
+  min-height: 62px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+
+  padding: 5px 2px;
+
+  color: var(--muted);
+  border-radius: 16px;
+
+  font-size: 0.74rem;
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+nav a svg {
+  width: 24px;
+  height: 24px;
+}
+
+nav a:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+nav a[aria-current="page"] {
+  color: var(--gold);
+  background: var(--hover);
+  font-weight: 800;
+}
+
+/* 13. TABLET */
+
+@media (max-width: 800px) {
+  .create-post {
+    padding: 22px;
+  }
+
+  .posts-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+}
+
+/* 14. MOBILE */
+
+@media (max-width: 600px) {
+  .live-page {
+    width: calc(100% - 32px);
+  }
+
+  .live-header {
+    min-height: 100px;
+    padding: 20px 0;
+  }
+
+  .live-header h1 {
+    font-size: 1.55rem;
+  }
+
+  .live-header p {
+    font-size: 0.8rem;
+  }
+
+  .live-status {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+
+  .create-post {
+    margin-top: 22px;
+    padding: 19px 16px;
+    border-radius: 19px;
+  }
+
+  .create-post-heading {
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+
+  .heading-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+  }
+
+  .heading-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .create-post-heading h2 {
+    font-size: 1rem;
+  }
+
+  .create-post-heading p {
+    font-size: 0.76rem;
+  }
+
+  #post-form {
+    gap: 9px;
+  }
+
+  #post-form > label {
+    font-size: 0.85rem;
+  }
+
+  #post-title,
+  #post-content {
+    padding: 11px 12px;
+    font-size: 0.85rem;
+    border-radius: 11px;
+  }
+
+  #post-title {
+    min-height: 50px;
+  }
+
+  #post-content {
+    min-height: 100px;
+  }
+
+  .post-form-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 8px;
+  }
+
+  .category-select-label {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+
+  #post-category {
+    flex: 1;
+    max-width: 220px;
+    font-size: 0.8rem;
+  }
+
+  .invite-option {
+    font-size: 0.8rem;
+  }
+
+  .post-submit-row {
+    align-items: stretch;
+    flex-direction: column;
+    margin-top: 8px;
+  }
+
+  .publish-btn {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .community-section {
+    margin-top: 34px;
+  }
+
+  .section-heading {
+    margin-bottom: 16px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.15rem;
+  }
+
+  .section-heading p {
+    font-size: 0.78rem;
+  }
+
+  #post-count {
+    padding: 4px 9px;
+    font-size: 0.72rem;
+  }
+
+  .posts-list {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .post-card,
+  .posts-list article {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  nav {
+    width: calc(100% - 24px);
+    padding: 6px;
+  }
+
+  nav a {
+    min-height: 59px;
+    font-size: 0.7rem;
+  }
+
+  nav a svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+/* 15. SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .live-page {
+    width: calc(100% - 24px);
+  }
+
+  .live-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .live-header p {
+    font-size: 0.72rem;
+  }
+
+  .live-status {
+    padding: 5px 8px;
+    font-size: 0.66rem;
+  }
+
+  .create-post {
+    padding: 16px 13px;
+  }
+
+  .create-post-heading p {
+    font-size: 0.7rem;
+  }
+
+  .category-select-label {
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+
+  #post-category {
+    min-width: 125px;
+  }
+
+  nav a {
+    font-size: 0.66rem;
+  }
+
+  nav a svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* 16. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,1039 @@
+/* =========================================
+   ROUTINE UP - PROFILE PAGE
+   Dark & Champagne Theme
+========================================= */
+
+/* 1. COLORS & FONT */
+
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --bg: #111318;
+  --card: #232936;
+  --hover: #2b313e;
+  --line: #343b48;
+
+  --text: #e8e6e1;
+  --muted: #a4a7ae;
+
+  --gold: #d6b98c;
+  --gold-h: #c7a875;
+  --on-gold: #191d25;
+
+  --container: 960px;
+}
+
+/* 2. RESET & GENERAL */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  padding-bottom: calc(115px + env(safe-area-inset-bottom));
+
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  line-height: 1.8;
+  color: var(--text);
+
+  background:
+    radial-gradient(circle at 85% 0%, rgb(214 185 140 / 6%), transparent 35%),
+    var(--bg);
+
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 3. HEADER */
+
+.profile-header {
+  width: min(calc(100% - 32px), var(--container));
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-inline: auto;
+  padding: 14px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: auto;
+  height: 40px;
+  max-width: 145px;
+  object-fit: contain;
+}
+
+/* BACK LINK */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+
+  transition: color 0.2s ease;
+}
+
+.back-link span {
+  color: var(--gold);
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--gold);
+}
+
+.back-link:hover span {
+  transform: translateX(-4px);
+}
+
+/* 4. MAIN CONTAINER */
+
+.profile-container {
+  width: min(calc(100% - 32px), var(--container));
+
+  display: flex;
+  flex-direction: column;
+
+  margin: 0 auto;
+  padding-top: 35px;
+}
+
+/* 5. PROFILE INTRO */
+
+.profile-intro {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  padding: 27px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+
+  box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
+}
+
+/* PROFILE AVATAR */
+
+.profile-avatar {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--on-gold);
+  background: linear-gradient(145deg, #e7d2aa, var(--gold) 55%, #b99a69);
+
+  border: 4px solid rgb(214 185 140 / 15%);
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 1px rgb(214 185 140 / 35%);
+}
+
+.profile-avatar > span {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* EDIT AVATAR BUTTON */
+
+.edit-avatar {
+  position: absolute;
+  left: -3px;
+  bottom: -3px;
+
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--text);
+  background: var(--hover);
+  border: 2px solid var(--card);
+  border-radius: 50%;
+
+  font-size: 1rem;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.edit-avatar:hover {
+  color: var(--on-gold);
+  background: var(--gold);
+}
+
+/* PROFILE INFO */
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.profile-label {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.profile-info h1 {
+  margin-top: 3px;
+
+  color: var(--text);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.profile-info > p {
+  margin-top: 2px;
+
+  color: var(--muted);
+  font-size: 0.9rem;
+  direction: ltr;
+}
+
+.join-date {
+  margin-top: 7px;
+
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+/* EDIT PROFILE BUTTON */
+
+.edit-profile-btn {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 9px 17px;
+
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 11px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.edit-profile-btn:hover {
+  color: var(--on-gold);
+  background: var(--gold);
+}
+
+/* 6. SUBSCRIPTION CARD */
+
+.subscription-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin-top: 20px;
+  padding: 24px 26px;
+
+  background: linear-gradient(120deg, rgb(214 185 140 / 9%), var(--card) 65%);
+
+  border: 1px solid rgb(214 185 140 / 28%);
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.subscription-info {
+  min-width: 0;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.subscription-info h2 {
+  margin-top: 5px;
+
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.subscription-info p {
+  margin-top: 5px;
+
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.subscription-action {
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* SUBSCRIPTION STATUS */
+
+.subscription-status {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 3px 12px;
+
+  color: var(--gold);
+  background: rgb(214 185 140 / 10%);
+  border: 1px solid rgb(214 185 140 / 25%);
+  border-radius: 999px;
+
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* UPGRADE BUTTON */
+
+.upgrade-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 10px 20px;
+
+  color: var(--on-gold);
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 11px;
+
+  font-size: 0.85rem;
+  font-weight: 800;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.upgrade-btn:hover {
+  background: var(--gold-h);
+  transform: translateY(-2px);
+}
+
+/* 7. PROFILE SECTIONS */
+
+.profile-section {
+  margin-top: 40px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+.section-heading > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-heading > div > span {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.section-heading h2 {
+  margin-top: 2px;
+
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* 8. STATISTICS GRID */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+/* STAT CARD */
+
+.stat-card {
+  min-width: 0;
+  min-height: 170px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+
+  padding: 19px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.stat-card:hover {
+  background: var(--hover);
+  border-color: rgb(214 185 140 / 30%);
+  transform: translateY(-3px);
+}
+
+/* STAT ICON */
+
+.stat-icon {
+  width: 39px;
+  height: 39px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 7px;
+
+  color: var(--gold);
+  background: rgb(214 185 140 / 10%);
+  border: 1px solid rgb(214 185 140 / 15%);
+  border-radius: 12px;
+
+  font-size: 1.2rem;
+}
+
+/* STAT TITLE */
+
+.stat-card > span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* STAT NUMBER */
+
+.stat-card strong {
+  margin-top: 2px;
+
+  color: var(--text);
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.5;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* STAT DESCRIPTION */
+
+.stat-card small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* 9. SETTINGS CARDS */
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+
+  overflow: hidden;
+}
+
+/* SETTING ITEM */
+
+.setting-item {
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 14px 19px;
+
+  transition: background 0.2s ease;
+}
+
+.setting-item:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+
+.setting-item:hover {
+  background: var(--hover);
+}
+
+/* SETTING ICON */
+
+.setting-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--gold);
+  background: var(--hover);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  font-size: 1.15rem;
+}
+
+/* SETTING TEXT */
+
+.setting-text {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.setting-text h3 {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.setting-text p {
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+/* SETTING ARROW */
+
+.setting-arrow {
+  flex-shrink: 0;
+
+  color: var(--muted);
+  font-size: 1.15rem;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.setting-item:hover .setting-arrow {
+  color: var(--gold);
+  transform: translateX(-4px);
+}
+
+/* 10. LOGOUT BUTTON */
+
+.logout-btn {
+  width: 100%;
+  min-height: 57px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 38px;
+  padding: 12px 20px;
+
+  color: #d99b9b;
+  background: rgb(217 155 155 / 5%);
+
+  border: 1px solid rgb(217 155 155 / 25%);
+  border-radius: 14px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: rgb(217 155 155 / 12%);
+  border-color: #d99b9b;
+}
+
+.logout-btn:active {
+  transform: scale(0.99);
+}
+
+/* 11. BOTTOM NAVIGATION */
+
+nav {
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(calc(100% - 32px), 700px);
+  padding: 7px;
+
+  z-index: 50;
+
+  background: rgb(35 41 54 / 96%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+
+  box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+nav ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px;
+}
+
+nav li {
+  min-width: 0;
+}
+
+nav a {
+  min-height: 62px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+
+  padding: 5px 2px;
+
+  color: var(--muted);
+  border-radius: 16px;
+
+  font-size: 0.74rem;
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+nav a svg {
+  width: 24px;
+  height: 24px;
+}
+
+nav a:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+nav a[aria-current="page"] {
+  color: var(--gold);
+  background: var(--hover);
+  font-weight: 800;
+}
+
+/* 12. TABLET */
+
+@media (max-width: 800px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-card {
+    min-height: 155px;
+  }
+
+  .profile-intro {
+    padding: 23px;
+  }
+}
+
+/* 13. MOBILE */
+
+@media (max-width: 600px) {
+  .profile-header {
+    width: calc(100% - 32px);
+    min-height: 74px;
+  }
+
+  .logo img {
+    height: 34px;
+  }
+
+  .back-link {
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+
+  .profile-container {
+    width: calc(100% - 32px);
+    padding-top: 23px;
+  }
+
+  /* PROFILE INTRO */
+
+  .profile-intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 13px;
+
+    padding: 18px;
+    border-radius: 19px;
+  }
+
+  .profile-avatar {
+    width: 76px;
+    height: 76px;
+  }
+
+  .profile-avatar > span {
+    font-size: 2rem;
+  }
+
+  .edit-avatar {
+    width: 27px;
+    height: 27px;
+    font-size: 0.85rem;
+  }
+
+  .profile-label {
+    font-size: 0.72rem;
+  }
+
+  .profile-info h1 {
+    font-size: 1.15rem;
+  }
+
+  .profile-info > p {
+    font-size: 0.82rem;
+  }
+
+  .join-date {
+    font-size: 0.7rem;
+  }
+
+  .edit-profile-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 9px;
+    margin-top: 4px;
+    font-size: 0.82rem;
+  }
+
+  /* SUBSCRIPTION */
+
+  .subscription-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+
+    margin-top: 15px;
+    padding: 19px 17px;
+
+    border-radius: 18px;
+  }
+
+  .subscription-info h2 {
+    font-size: 1.1rem;
+  }
+
+  .subscription-info p {
+    font-size: 0.78rem;
+  }
+
+  .subscription-action {
+    width: 100%;
+
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .upgrade-btn {
+    padding: 9px 17px;
+    font-size: 0.8rem;
+  }
+
+  /* SECTION HEADINGS */
+
+  .profile-section {
+    margin-top: 32px;
+  }
+
+  .section-heading {
+    margin-bottom: 15px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.12rem;
+  }
+
+  .section-heading > div > span {
+    font-size: 0.73rem;
+  }
+
+  /* STATISTICS */
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    min-height: 145px;
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .stat-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    font-size: 1.05rem;
+  }
+
+  .stat-card > span {
+    font-size: 0.75rem;
+  }
+
+  .stat-card strong {
+    font-size: 1.6rem;
+  }
+
+  .stat-card small {
+    font-size: 0.68rem;
+  }
+
+  /* SETTINGS */
+
+  .settings-card {
+    border-radius: 16px;
+  }
+
+  .setting-item {
+    min-height: 76px;
+    gap: 11px;
+    padding: 12px;
+  }
+
+  .setting-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    font-size: 1.05rem;
+  }
+
+  .setting-text h3 {
+    font-size: 0.83rem;
+  }
+
+  .setting-text p {
+    font-size: 0.73rem;
+  }
+
+  .setting-arrow {
+    font-size: 1rem;
+  }
+
+  /* LOGOUT */
+
+  .logout-btn {
+    min-height: 53px;
+    margin-top: 30px;
+    font-size: 0.88rem;
+  }
+
+  /* BOTTOM NAV */
+
+  nav {
+    width: calc(100% - 24px);
+    padding: 6px;
+  }
+
+  nav a {
+    min-height: 59px;
+    font-size: 0.7rem;
+  }
+
+  nav a svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+/* 14. SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .profile-header {
+    width: calc(100% - 24px);
+  }
+
+  .back-link {
+    font-size: 0.7rem;
+  }
+
+  .profile-container {
+    width: calc(100% - 24px);
+  }
+
+  .profile-intro {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .profile-avatar {
+    width: 67px;
+    height: 67px;
+  }
+
+  .profile-info h1 {
+    font-size: 1.05rem;
+  }
+
+  .subscription-card {
+    padding: 16px 13px;
+  }
+
+  .stat-card {
+    min-height: 137px;
+    padding: 12px;
+  }
+
+  .stat-card > span {
+    font-size: 0.7rem;
+  }
+
+  .stat-card strong {
+    font-size: 1.45rem;
+  }
+
+  .setting-item {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .setting-text h3 {
+    font-size: 0.78rem;
+  }
+
+  nav a {
+    font-size: 0.66rem;
+  }
+}
+
+/* 15. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

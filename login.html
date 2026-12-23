@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ورود و ثبت‌نام در روتین آپ با شماره موبایل و کد تأیید پیامکی"
+    />
+    <title>ورود و ثبت‌نام | روتین آپ</title>
+
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+
+  <body>
+    <!-- هدر صفحه ورود -->
+    <header class="auth-header">
+      <a href="index.html" class="auth-logo">
+        <img src="imags/logop.png" alt="لوگوی روتین آپ" />
+      </a>
+    </header>
+
+    <main class="auth-container">
+      <section class="auth-card">
+        <a href="index.html">
+          <img src="imags/logop.png" alt="لوگوی روتین آپ" />
+        </a>
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="5" />
+          <path d="M20 21a8 8 0 0 0-16 0" />
+        </svg>
+
+        <h1>خوش آمدی!</h1>
+        <p>ورود یا ساخت حساب، شماره موبایلت را وارد کن.</p>
+
+        <!-- فرم ورود شماره موبایل -->
+        <form id="phone-form">
+          <label for="phone">شماره موبایل</label>
+
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="09123456789"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            minlength="11"
+            maxlength="11"
+            pattern="09[0-9]{9}"
+            title="شماره موبایل باید با 09 شروع شود و 11 رقم باشد."
+            required
+          />
+
+          <button type="submit">دریافت کد تأیید</button>
+        </form>
+
+        <!-- فرم تأیید کد پیامکی -->
+        <form id="otp-form" hidden>
+          <label for="otp">کد تأیید پیامکی</label>
+
+          <input
+            type="text"
+            id="otp"
+            name="otp"
+            placeholder="کد ۴ رقمی"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="4"
+            pattern="[0-9]{4}"
+            title="کد تأیید باید ۴ رقم باشد."
+            required
+          />
+
+          <button type="submit">تأیید و ورود</button>
+
+          <button type="button" id="back-to-phone">تغییر شماره موبایل</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>
