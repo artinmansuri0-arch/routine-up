@@ -1,0 +1,236 @@
+/* ==============================
+   COLOR PALETTE
+================================ */
+
+:root {
+  --color-bg: #111318;
+  --color-header: #191d25;
+  --color-card: #232936;
+  --color-border: #343b48;
+
+  --color-primary: #d6b98c;
+  --color-primary-hover: #c7a875;
+
+  --color-heading: #e8e6e1;
+  --color-text: #a4a7ae;
+
+  --color-input: #191e27;
+}
+
+/* ==============================
+   RESET
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(214, 185, 140, 0.08),
+      transparent 45%
+    ),
+    var(--color-bg);
+
+  color: var(--color-heading);
+  font-family: "Vazirmatn", sans-serif;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 16px;
+}
+
+/* ==============================
+   REGISTER BOX
+================================ */
+
+.register-box {
+  width: 100%;
+  max-width: 460px;
+
+  background: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+
+  padding: 38px 34px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(214, 185, 140, 0.03);
+}
+
+/* ==============================
+   REGISTER HEADER
+================================ */
+
+.register-box h1 {
+  color: var(--color-heading);
+
+  font-size: 25px;
+  font-weight: 800;
+
+  text-align: center;
+
+  margin-bottom: 12px;
+}
+
+.register-box > p {
+  color: var(--color-text);
+
+  font-size: 14px;
+  line-height: 1.9;
+
+  text-align: center;
+
+  margin-bottom: 30px;
+}
+
+/* ==============================
+   FORM
+================================ */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+
+  color: var(--color-heading);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  margin-bottom: 9px;
+}
+
+.form-group input {
+  width: 100%;
+  height: 50px;
+
+  background: var(--color-input);
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  outline: none;
+
+  padding: 0 14px;
+
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+/* INPUT FOCUS */
+
+.form-group input:focus {
+  border-color: var(--color-primary);
+
+  background: #1d232d;
+
+  box-shadow: 0 0 0 3px rgba(214, 185, 140, 0.1);
+}
+
+/* ==============================
+   REGISTER BUTTON
+================================ */
+
+form button {
+  width: 100%;
+  height: 52px;
+
+  background: var(--color-primary);
+
+  border: none;
+  border-radius: 12px;
+
+  color: #191919;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  margin-top: 10px;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+form button:hover {
+  background: var(--color-primary-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 22px rgba(214, 185, 140, 0.16);
+}
+
+form button:active {
+  transform: translateY(0);
+}
+
+/* ==============================
+   LOGIN LINK
+================================ */
+
+.register-box .login-text {
+  color: var(--color-text);
+
+  font-size: 13px;
+
+  text-align: center;
+
+  margin-top: 25px;
+  margin-bottom: 0;
+}
+
+.login-text a {
+  color: var(--color-primary);
+
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.login-text a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 480px) {
+  .register-box {
+    padding: 30px 22px;
+    border-radius: 20px;
+  }
+
+  .register-box h1 {
+    font-size: 22px;
+  }
+
+  .register-box > p {
+    font-size: 13px;
+  }
+}

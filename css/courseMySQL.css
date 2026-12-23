@@ -1,0 +1,488 @@
+/* ==============================
+   COLOR PALETTE
+================================ */
+:root {
+  --color-bg: #111318;
+  --color-header: #191d25;
+  --color-card: #232936;
+  --color-border: #343b48;
+  --color-primary: #d6b98c;
+  --color-primary-hover: #c7a875;
+  --color-heading: #e8e6e1;
+  --color-text: #a4a7ae;
+
+  --font-main: "Vazirmatn", Tahoma, sans-serif;
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --container: 1180px;
+}
+
+/* ==============================
+   BASE (تنظیمات پایه)
+================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   HEADER (هدر)
+================================ */
+header {
+  width: min(100% - 24px, var(--container));
+  margin: 12px auto 0;
+  padding: 14px 22px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "logo nav auth";
+  align-items: center;
+  gap: 14px 24px;
+  background: var(--color-header);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.logo {
+  grid-area: logo;
+}
+
+.logo img {
+  height: 56px;
+  width: auto;
+  border-radius: var(--radius-md);
+}
+
+header nav {
+  grid-area: nav;
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+header nav a {
+  display: block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: var(--color-heading);
+}
+
+header nav a:hover {
+  background: var(--color-card);
+  color: var(--color-primary);
+}
+
+.auth-buttons {
+  grid-area: auth;
+  display: flex;
+  gap: 10px;
+}
+
+.auth-buttons a {
+  padding: 7px 18px;
+  text-align: center;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.login-link {
+  color: var(--color-primary);
+}
+
+.register-link {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-weight: 700;
+}
+
+.register-link:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ==============================
+   MAIN (محتوای اصلی)
+================================ */
+main {
+  width: min(100% - 24px, var(--container));
+  margin-inline: auto;
+}
+
+/* ------------------------------
+   HERO (عنوان دوره)
+-------------------------------- */
+main > h1,
+main > h1 + p {
+  text-align: center;
+  background-color: var(--color-header);
+  border: 1px solid var(--color-border);
+}
+
+main > h1 {
+  margin-top: 28px;
+  padding: clamp(40px, 7vw, 80px) 20px 12px;
+  color: var(--color-heading);
+  font-size: clamp(1.7rem, 4.5vw, 3rem);
+  line-height: 1.6;
+  background-image: radial-gradient(
+    circle at 50% 0,
+    rgb(214 185 140 / 0.16),
+    transparent 70%
+  );
+  border-bottom: 0;
+  border-radius: 32px 32px 0 0;
+}
+
+main > h1 + p {
+  margin-bottom: 40px;
+  padding: 0 20px clamp(40px, 7vw, 72px);
+  border-top: 0;
+  border-radius: 0 0 32px 32px;
+}
+
+/* ------------------------------
+   COURSE INFO (تصویر و ثبت نام)
+-------------------------------- */
+.course-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.course-info > img,
+.card-box {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.course-info > img {
+  width: 100%;
+  height: auto;
+  align-self: center;
+  padding: 12px;
+  border-radius: 28px;
+}
+
+.card-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  border-color: var(--color-primary);
+}
+
+.card-box p:nth-of-type(2) {
+  color: var(--color-primary);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+}
+
+.Registration {
+  padding: 12px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+}
+
+.Registration:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ------------------------------
+   SECTION TITLES (عنوان بخش‌ها)
+-------------------------------- */
+.information,
+.box-video {
+  margin-bottom: 64px;
+}
+
+main h2 {
+  margin-bottom: 24px;
+  color: var(--color-heading);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+main h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 8px;
+  background: var(--color-primary);
+  border-radius: 999px;
+}
+
+/* ------------------------------
+   FEATURES (ویژگی‌ها)
+-------------------------------- */
+.information-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.information-list p {
+  padding: 22px 16px;
+  text-align: center;
+  color: var(--color-heading);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.information-list p::before {
+  content: "✓";
+  display: block;
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+
+/* ------------------------------
+   VIDEO (پخش و لیست جلسات)
+-------------------------------- */
+.course-player {
+  margin-bottom: 24px;
+  padding: 12px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.course-player video {
+  width: 100%;
+  max-height: 520px;
+  aspect-ratio: 16 / 9;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.video-list {
+  counter-reset: lesson;
+}
+
+.label-video {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  counter-increment: lesson;
+}
+
+.label-video:hover {
+  border-color: var(--color-primary);
+}
+
+.label-video::before {
+  content: counter(lesson, persian);
+  flex-shrink: 0;
+  width: 36px;
+  text-align: center;
+  color: var(--color-primary);
+  background: var(--color-bg);
+  border-radius: 10px;
+}
+
+.label-video p {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-heading);
+}
+
+.label-video button {
+  padding: 6px 18px;
+  color: var(--color-primary);
+  background: transparent;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.label-video button:hover {
+  color: var(--color-bg);
+  background: var(--color-primary);
+}
+
+/* ==============================
+   FOOTER (فوتر)
+================================ */
+footer {
+  padding: 40px 12px 20px;
+  background: var(--color-header);
+  border-top: 1px solid var(--color-border);
+  border-radius: 32px 32px 0 0;
+}
+
+#footer {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.about,
+.content {
+  padding: 24px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.content > a {
+  padding: 8px 28px;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.content nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.content nav a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-header);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.content nav img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.copyright {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ==============================
+   RESPONSIVE (ریسپانسیو)
+================================ */
+@media (max-width: 900px) {
+  header {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo auth"
+      "nav nav";
+  }
+
+  .logo {
+    justify-self: start;
+  }
+
+  .course-info,
+  #footer {
+    grid-template-columns: 1fr;
+  }
+
+  .information-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  header {
+    padding: 14px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "logo"
+      "auth"
+      "nav";
+  }
+
+  .logo {
+    justify-self: center;
+  }
+
+  .auth-buttons a {
+    flex: 1;
+  }
+
+  header nav ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+  }
+
+  .label-video {
+    flex-wrap: wrap;
+  }
+
+  .label-video button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .information-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -3,385 +3,184 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <meta
       name="description"
-      content="روتین آپ؛ همراه تو برای برنامه‌ریزی، ساخت عادت‌های خوب و رسیدن به اهداف."
+      content="آموزش برنامه نویسی درآکادمی آرتین  
+    از یادگیری تا کسب درآمدفرانت اند , بک اند , فول استک"
     />
+    <link rel="stylesheet" href="css/style.css" />
 
-    <meta name="theme-color" content="#111318" />
-
-    <link rel="stylesheet" href="css/index.css" />
-
-    <title>روتین آپ | داشبورد من</title>
+    <title>آکادمی برنامه نویسی آرتین</title>
   </head>
-
   <body>
-    <!-- =====================================
-         HEADER
-    ====================================== -->
-
-    <header class="top">
-      <!-- لوگو و PRO -->
-      <div class="logo-section">
-        <div class="logo">
-          <a href="index.html" aria-label="صفحه اصلی روتین آپ">
-            <img src="imags/logop.png" alt="روتین آپ" />
-          </a>
-        </div>
-
-        <div class="pro">
-          <a href="pro.html">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path d="m2 8 5 4 5-8 5 8 5-4-2 12H4L2 8Z" />
-              <path d="M4 20h16" />
-            </svg>
-
-            <span>PRO</span>
-          </a>
-        </div>
+    <!--HEADER-->
+    <header>
+      <div class="logo">
+        <a href="index.html">
+          <img src="imags/logo.png" alt="لوگوی آکادمی برنامه نویسی آرتین" />
+        </a>
+      </div>
+      <nav aria-label="منوی ناوبری سایت">
+        <ul>
+          <li><a href="index.html">خانه</a></li>
+          <li><a href="#course">محصولات</a></li>
+          <li><a href="#about">درباره من</a></li>
+          <li><a href="#content">تماس با ما</a></li>
+        </ul>
+      </nav>
+      <div class="auth-buttons">
+        <a href="login.html" class="login-link">ورود</a>
+        <a href="register.html" class="register-link">ثبت نام</a>
       </div>
 
-      <!-- ورود و ثبت‌نام -->
-      <div class="login">
-        <a href="login.html">ورود | ثبت‌نام</a>
-      </div>
+      <form action="" class="course-search">
+        <input
+          type="search"
+          name="q"
+          id="course-search"
+          placeholder="جستجو در دوره ها"
+        />
+        <button type="submit">جستجو</button>
+      </form>
     </header>
-
-    <!-- =====================================
-         MAIN
-    ====================================== -->
-
+    <!--MAIN-->
     <main>
-      <!-- =================================
-           HERO
-      ================================== -->
-
       <section class="hero">
-        <!-- خوش‌آمدگویی و تاریخ -->
-        <div class="mtn">
-          <div class="date-time">
-            <p id="current-date" class="date">در حال بارگذاری تاریخ...</p>
-
-            <p id="current-time" class="time">--:--:--</p>
-          </div>
-
-          <h1>آفرین آرتین</h1>
-
-          <p>تا رسیدن به بهترین ورژن خودت فقط چند قدم مونده...</p>
-        </div>
-
-        <!-- حلقه پیشرفت -->
-        <div
-          class="rang"
-          id="progress-ring"
-          role="img"
-          aria-label="پیشرفت امروز صفر درصد"
-          style="--progress: 0%"
-        >
-          <div class="progress-content">
-            <strong id="progress-value">۰٪</strong>
-
-            <small>پیشرفت امروز</small>
-          </div>
-        </div>
+        <h1>از صفر شروع کن، حرفه‌ای کدنویسی کن و به درآمد برس!</h1>
+        <p>
+          آموزش برنامه‌نویسی وب از مقدماتی تا پیشرفته با دوره‌های پروژه‌محور در
+          آکادمی آرتین.
+        </p>
       </section>
 
-      <!-- =================================
-           QUICK ACCESS
-      ================================== -->
-
-      <section class="information" aria-label="دسترسی سریع">
-        <!-- مشاهده آمار -->
-        <div class="info-item watch">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 3v18h18" />
-            <path d="M7 14l4-4 4 4 6-7" />
-          </svg>
-
-          <span>مشاهده آمار</span>
-        </div>
-
-        <!-- شروع روتین -->
-        <div class="info-item start">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="m10 8 6 4-6 4V8Z" />
-          </svg>
-
-          <span>شروع روتین</span>
-        </div>
-
-        <!-- برنامه‌ریزی -->
-        <div class="info-item plans">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="16" rx="2" />
-            <path d="M16 3v4M8 3v4M3 10h18" />
-            <path d="m9 15 2 2 4-4" />
-          </svg>
-
-          <span>برنامه‌ریزی</span>
-        </div>
-
-        <!-- مشورت با مربی -->
-        <div class="info-item ai">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3a9 9 0 0 0-9 9v5a2 2 0 0 0 2 2h2v-7H5" />
-            <path d="M19 12h-2v7h2a2 2 0 0 0 2-2v-5a9 9 0 0 0-9-9" />
-            <path d="M9 19h6" />
-          </svg>
-
-          <span>مشورت با مربی</span>
-        </div>
-      </section>
-
-      <!-- =================================
-           ROUTINE DASHBOARD
-      ================================== -->
-
-      <section class="routine-dashboard" id="routine-dashboard">
-        <!-- عنوان و تعداد روتین‌ها -->
-        <div class="routine-dashboard-header">
-          <h2>روتین‌های امروز</h2>
-
-          <span id="routine-count"> ۰ برنامه </span>
-        </div>
-
-        <!-- دکمه ساخت روتین -->
-        <button
-          type="button"
-          class="create-routine-btn"
-          id="open-routine-modal"
-        >
-          ایجاد روتین جدید +
-        </button>
-
-        <!-- فهرست روتین‌ها -->
-        <div class="routine-list" id="routine-list" aria-live="polite">
-          <!-- روتین‌های ساخته‌شده با JavaScript اینجا نمایش داده می‌شوند -->
-        </div>
+      <section id="course">
+        <h2>محصولات آموزشی</h2>
+        <article>
+          <a href="coursebackend.html" title="پکیج  طراحی سایت بک اند">
+            <img
+              src="imags/Backend.png"
+              alt="کاور آموزش برنامه نویسی بک اند از 0 تا 100"
+            />
+            <h3>پکیج برنامه نویسی وب (بک اند)</h3>
+            <p>6,595,000 تومان</p>
+          </a>
+        </article>
+        <article>
+          <a href="coursefrontend.html" title="پکیج طراحی سایت فرانت اند">
+            <img
+              src="imags/Frontend.png"
+              alt="کاور آموزش برنامه نویسی فرانت اند از 0 تا 100"
+            />
+            <h3>پکیج برنامه نویسی وب (فرانت اند)</h3>
+            <p>6,595,000 تومان</p>
+          </a>
+        </article>
+        <article>
+          <a href="coursefullstack.html" title="پکیج جامع طراحی سایت فول استک">
+            <img
+              src="imags/fullstack.png"
+              alt="کاور آموزش برنامه نویسی فول استک  از 0  تا 100"
+            />
+            <h3>پکیج VIP برنامه نویسی وب از 0 تا 100 (فول استک)</h3>
+            <p>13,190,000 تومان</p>
+          </a>
+        </article>
+        <article>
+          <a href="course.html" title="آموزش HTML5">
+            <img
+              src="imags/HTML 5.png"
+              alt="یادگیری ساختار HTML تصویر دوره آموزش صفحات وب"
+            />
+            <h3>آموزش HTML5</h3>
+            <p>1,845,000 تومان</p>
+          </a>
+        </article>
+        <article>
+          <a href="coursecss.html" title="آموزش CSS3">
+            <img
+              src="imags/CSS3.png"
+              alt="تصویر دوره آموزش CSS3 برای طراحی و زیباسازی صفحات وب"
+            />
+            <h3>آموزش CSS3</h3>
+            <p>2,745,000 تومان</p>
+          </a>
+        </article>
+        <article>
+          <a href="coursejavascript.html" title="آموزش JavaScript">
+            <img src="imags/JavaScript.png" alt="کاور دوره آموزش جاواسکریپت" />
+            <h3>آموزش JavaScript</h3>
+            <p>2,910,000تومان</p>
+          </a>
+        </article>
+        <article>
+          <a href="coursepython.html" title="آموزش پایتون مقدماتی">
+            <img src="imags/Python.png" alt="کاور دوره آموزش پایتون" />
+            <h3>آموزش پایتون مقدماتی</h3>
+            <p class="course-price">
+              <del>2,645,000 تومان</del>
+              <span>رایگان</span>
+            </p>
+          </a>
+        </article>
+        <article>
+          <a href="coursemysql.html" title="آموزش MySQL">
+            <img
+              src="imags/MySQL.png"
+              alt="تصویر دوره آموزش پایگاه داده MySQL"
+            />
+            <h3>آموزش دیتابیس MySQL</h3>
+            <p>2,495,000 تومان</p>
+          </a>
+        </article>
+        <article>
+          <a href="courseflask.html" title="آموزش Flask">
+            <img src="imags/Flask.png" alt="تصویر دوره آموزش فریمورک فلسک " />
+            <h3>آموزش فریمورک Flask</h3>
+            <p>3,195,000تومان</p>
+          </a>
+        </article>
       </section>
     </main>
+    <!--FOOTER-->
+    <footer>
+      <section id="footer">
+        <div class="about" id="about">
+          <p>
+            در آکادمی برنامه‌نویسی آرتین فقط یاد نگیر؛ چیزی بساز که ارزش خلق
+            کردن داشته باشد! در آکادمی برنامه‌نویسی آرتین، برنامه‌نویسی را از
+            پایه و به‌صورت اصولی یاد می‌گیری تا فراتر از نوشتن کد، بتوانی
+            ایده‌هایت را به محصولات واقعی تبدیل کنی، آن‌ها را ارائه دهی و از
+            مهارت‌هایت فرصت‌های تازه بسازی. اینجا مقصد، فقط یاد گرفتن
+            برنامه‌نویسی نیست؛ توانایی ساختن است.
+          </p>
+        </div>
+        <div class="content" id="content">
+          <a href="tel:09907611092">تماس با ما</a>
+          <nav aria-label="لینک های شبکه های اجتماعی">
+            <a href="جای لینک تلگرام" title="کانال تلگرام آکادمی آرتین"
+              ><img
+                src="imags/telegram.png"
+                alt="لینک آدرس تلگرام آکادمی آرتین "
+            /></a>
 
-    <!-- =====================================
-         CREATE ROUTINE MODAL
-    ====================================== -->
+            <a href="جای لینک اینستاگرام" title="اینستاگرام آکادمی آرتین"
+              ><img
+                src="imags/instagram.png"
+                alt="لینک آدرس اینستاگرام آکادمی آرتین"
+            /></a>
 
-    <div class="routine-modal" id="routine-modal" aria-hidden="true">
-      <section
-        class="routine-modal-content"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="routine-modal-title"
-      >
-        <!-- دکمه بستن پنجره -->
-        <button
-          type="button"
-          class="routine-modal-close"
-          id="routine-modal-close"
-          aria-label="بستن پنجره"
-        >
-          &times;
-        </button>
-
-        <h2 id="routine-modal-title">ایجاد روتین جدید</h2>
-
-        <!-- فرم ساخت روتین -->
-        <form id="routine-form" autocomplete="off">
-          <!-- نام روتین -->
-          <label for="routine-name"> نام روتین </label>
-
-          <input
-            type="text"
-            id="routine-name"
-            name="routine-name"
-            placeholder="مثلاً مطالعه روزانه"
-            maxlength="50"
-            required
-          />
-
-          <!-- انتخاب نوع روتین -->
-          <fieldset class="routine-options">
-            <legend class="visually-hidden">نوع روتین را انتخاب کن</legend>
-
-            <!-- روتین روزانه -->
-            <label class="routine-option">
-              <input type="radio" name="routine-type" value="daily" checked />
-
-              <span class="routine-option-content"> روزانه ☀️ </span>
-            </label>
-
-            <!-- روتین هفتگی -->
-            <label class="routine-option">
-              <input type="radio" name="routine-type" value="weekly" />
-
-              <span class="routine-option-content"> هفتگی 📅 </span>
-            </label>
-          </fieldset>
-
-          <!-- =================================
-               WEEKLY DAYS
-          ================================== -->
-
-          <fieldset class="weekly-days" id="weekly-days" hidden>
-            <legend>روزهای انجام روتین را انتخاب کن</legend>
-
-            <!-- شنبه -->
-            <label class="week-day">
-              <input type="checkbox" name="week-days" value="6" />
-
-              <span>شنبه</span>
-            </label>
-
-            <!-- یکشنبه -->
-            <label class="week-day">
-              <input type="checkbox" name="week-days" value="0" />
-
-              <span>یکشنبه</span>
-            </label>
-
-            <!-- دوشنبه -->
-            <label class="week-day">
-              <input type="checkbox" name="week-days" value="1" />
-
-              <span>دوشنبه</span>
-            </label>
-
-            <!-- سه‌شنبه -->
-            <label class="week-day">
-              <input type="checkbox" name="week-days" value="2" />
-
-              <span>سه‌شنبه</span>
-            </label>
-
-            <!-- چهارشنبه -->
-            <label class="week-day">
-              <input type="checkbox" name="week-days" value="3" />
-
-              <span>چهارشنبه</span>
-            </label>
-
-            <!-- پنجشنبه -->
-            <label class="week-day">
-              <input type="checkbox" name="week-days" value="4" />
-
-              <span>پنجشنبه</span>
-            </label>
-
-            <!-- جمعه -->
-            <label class="week-day">
-              <input type="checkbox" name="week-days" value="5" />
-
-              <span>جمعه</span>
-            </label>
-          </fieldset>
-
-          <!-- =================================
-               SAVE BUTTON
-          ================================== -->
-
-          <button
-            type="submit"
-            class="save-routine-btn"
-            id="save-routine-button"
-          >
-            ذخیره روتین
-          </button>
-
-          <!-- انصراف -->
-          <button type="button" class="cancel-routine-btn" id="cancel-routine">
-            انصراف
-          </button>
-
-          <!-- پیام خطا و بازخورد -->
-          <p id="routine-feedback" aria-live="polite"></p>
-        </form>
+            <a href="جای لینک بله" title="کانال بله آکادمی آرتین"
+              ><img src="imags/bale.png" alt="لینک آدرس بله آکادمی آرتین "
+            /></a>
+            <a href="جای لینک لینک آپارات" title="کانال آپارات آکادمی آرتین"
+              ><img src="imags/aparat.png" alt="لینک آپارات آکادمی آرتین "
+            /></a>
+          </nav>
+        </div>
       </section>
-    </div>
-
-    <!-- =====================================
-         BOTTOM NAVIGATION
-    ====================================== -->
-
-    <nav aria-label="منوی اصلی">
-      <ul>
-        <!-- زنده -->
-        <li>
-          <a href="live.html">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-            </svg>
-
-            <span>زنده</span>
-          </a>
-        </li>
-
-        <!-- مربی -->
-        <li>
-          <a href="ai.html">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="8" width="18" height="12" rx="3" />
-              <path d="M12 8V4" />
-              <path d="M9 4h6" />
-              <circle cx="9" cy="14" r="1" />
-              <circle cx="15" cy="14" r="1" />
-              <path d="M9 17h6" />
-            </svg>
-
-            <span>مربی</span>
-          </a>
-        </li>
-
-        <!-- روتین -->
-        <li>
-          <a href="index.html" aria-current="page">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M16 3v4M8 3v4M3 11h18" />
-              <path d="m9 16 2 2 4-4" />
-            </svg>
-
-            <span>روتین</span>
-          </a>
-        </li>
-
-        <!-- یادداشت -->
-        <li>
-          <a href="notes.html">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11" />
-              <path d="M8 8h4M8 12h3" />
-              <path d="M16 5l3 3" />
-              <path d="m14 18 6.5-6.5a2.1 2.1 0 0 0-3-3L11 15l-1 4z" />
-            </svg>
-
-            <span>یادداشت</span>
-          </a>
-        </li>
-
-        <!-- پروفایل -->
-        <li>
-          <a href="profile.html">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="8" r="5" />
-              <path d="M20 21a8 8 0 0 0-16 0" />
-            </svg>
-
-            <span>پروفایل</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-    <!-- =====================================
-         JAVASCRIPT
-    ====================================== -->
-
-    <script src="js/index.js"></script>
-    <script src="js/routines.js"></script>
+      <p class="copyright">
+        تمامی حقوق برای آکادمی برنامه‌نویسی آرتین محفوظ است ©
+      </p>
+    </footer>
   </body>
 </html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>روتین | ساخت عادت و رسیدن به هدف</title>
+  </head>
+  <body>
+    <!--HEADER-->
+    <header>
+      <div class="logo">
+        <a href="">روتین اپ</a>
+      </div>
+    </header>
+    <!--MAIN-->
+    <main>
+      <section class="hero">
+        <h1>عادت بساز , روزهاتو منظم کن , به اهدافت برس و اونا رو تیک بزن</h1>
+        <p>
+          اینجا می‌تونی برای خودت برنامه‌ریزی کنی، روتین‌های روزانه و هفتگی
+          بسازی و قدم‌به‌قدم بهشون پایبند بمونی. کارها و هدف‌هات رو مرتب کنی،
+          برای هر روزت برنامه داشته باشی و با انجام هر قدم، به چیزی که برای خودت
+          در نظر گرفتی نزدیک‌تر بشی. از کارهای کوچیک روزمره گرفته تا هدف‌های
+          بزرگ‌تر؛ همه‌چیز رو اینجا مدیریت کن و با نظم و استمرار، روزهات رو
+          اون‌طوری که دوست داری بساز.
+        </p>
+      </section>
+      <section class="plan">
+        <div class="free">
+          <button class="btn">7 روز رایگان امتحان کن</button>
+        </div>
+        <div class="Pricing">
+          <a href="">مشاهده تعرفه ها</a>
+        </div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section class="calendar">
+        <div class="calendar-header">
+          <h2>تقویم و برنامه‌ریزی من</h2>
+        </div>
+
+        <div class="calendar-navigation">
+          <button type="button">ماه قبل</button>
+          <h3 id="currentMonth">ماه و سال</h3>
+          <button type="button">ماه بعد</button>
+        </div>
+
+        <div class="calendar-days">
+          <div>شنبه</div>
+          <div>یکشنبه</div>
+          <div>دوشنبه</div>
+          <div>سه‌شنبه</div>
+          <div>چهارشنبه</div>
+          <div>پنجشنبه</div>
+          <div>جمعه</div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- روزهای تقویم توسط JavaScript ساخته می‌شوند -->
+        </div>
+
+        <div class="daily-plans">
+          <h3>برنامه‌های روز انتخاب‌شده</h3>
+
+          <form class="plan-form">
+            <label for="planTitle">عنوان برنامه</label>
+            <input
+              type="text"
+              id="planTitle"
+              placeholder="مثلاً مطالعه برنامه‌نویسی"
+            />
+
+            <label for="planTime">ساعت انجام</label>
+            <input type="time" id="planTime" />
+
+            <button type="submit">ثبت برنامه</button>
+          </form>
+
+          <div class="plan-list" id="planList">
+            <!-- برنامه‌های ثبت‌شده اینجا نمایش داده می‌شوند -->
+          </div>
+        </div>
+      </section>
+      <div class="plan-list" id="planList">
+        <div class="plan-item">
+          <input type="checkbox" />
+          <span>مطالعه برنامه‌نویسی</span>
+          <span>۱۰:۰۰</span>
+          <button type="button">ویرایش</button>
+          <button type="button">حذف</button>
+        </div>
+      </div>
+    </main>
+    <!--FOOTER-->
+    <footer></footer>
+  </body>
+</html>

@@ -1,0 +1,556 @@
+/* ==============================
+   COLOR PALETTE
+================================ */
+:root {
+  --color-bg: #111318;
+  --color-header: #191d25;
+  --color-card: #232936;
+  --color-border: #343b48;
+
+  --color-primary: #d6b98c;
+  --color-primary-hover: #c7a875;
+
+  --color-heading: #e8e6e1;
+  --color-text: #a4a7ae;
+
+  --font-main: "Vazirmatn", Tahoma, sans-serif;
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --container: 1180px;
+}
+
+/* ==============================
+   BASE (تنظیمات پایه)
+================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   HEADER (هدر)
+================================ */
+header {
+  width: min(100% - 24px, var(--container));
+  margin: 12px auto 0;
+  padding: 14px 22px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "logo nav auth"
+    "search search search";
+  align-items: center;
+  gap: 14px 24px;
+  background: var(--color-header);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.logo {
+  grid-area: logo;
+}
+
+.logo img {
+  height: 56px;
+  width: auto;
+  border-radius: var(--radius-md);
+}
+
+/* منوی اصلی */
+header nav {
+  grid-area: nav;
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+header nav a {
+  display: block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: var(--color-heading);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+header nav a:hover {
+  background: var(--color-card);
+  color: var(--color-primary);
+}
+
+/* دکمه‌های ورود و ثبت نام */
+.auth-buttons {
+  grid-area: auth;
+  display: flex;
+  gap: 10px;
+}
+
+.auth-buttons a {
+  padding: 7px 18px;
+  text-align: center;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  transition: background 0.2s;
+}
+
+.login-link {
+  color: var(--color-primary);
+}
+
+.login-link:hover {
+  background: var(--color-card);
+}
+
+.register-link {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-weight: 700;
+}
+
+.register-link:hover {
+  background: var(--color-primary-hover);
+}
+
+/* جستجو */
+.course-search {
+  grid-area: search;
+  display: flex;
+  gap: 8px;
+  width: min(100%, 600px);
+  margin-inline: auto;
+  padding: 6px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+}
+
+.course-search:focus-within {
+  border-color: var(--color-primary);
+}
+
+.course-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--color-heading);
+}
+
+.course-search button {
+  padding: 5px 20px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.course-search button:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ==============================
+   MAIN (محتوای اصلی)
+================================ */
+main {
+  width: min(100% - 24px, var(--container));
+  margin-inline: auto;
+}
+
+/* ------------------------------
+   HERO (بخش معرفی)
+-------------------------------- */
+.hero {
+  position: relative;
+  margin-block: 28px 64px;
+  padding: clamp(48px, 8vw, 96px) 20px;
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 50% 0, rgb(214 185 140 / 0.16), transparent 60%),
+    var(--color-header);
+  overflow: hidden;
+}
+
+/* نشانه کدنویسی در گوشه‌ها */
+.hero::before,
+.hero::after {
+  position: absolute;
+  direction: ltr;
+  font-family: monospace;
+  font-size: clamp(2rem, 7vw, 5rem);
+  color: var(--color-primary);
+  opacity: 0.14;
+}
+
+.hero::before {
+  content: "<h1>";
+  top: 10px;
+  left: 24px;
+}
+
+.hero::after {
+  content: "</h1>";
+  bottom: 10px;
+  right: 24px;
+}
+
+.hero h1 {
+  max-width: 780px;
+  margin: 0 auto 18px;
+  color: var(--color-heading);
+  font-size: clamp(1.7rem, 4.5vw, 3rem);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.hero p {
+  max-width: 620px;
+  margin-inline: auto;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+/* ------------------------------
+   COURSES (دوره‌ها)
+-------------------------------- */
+#course {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 72px;
+  scroll-margin-top: 20px;
+}
+
+#course h2 {
+  grid-column: 1 / -1;
+  color: var(--color-heading);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+#course h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 8px;
+  background: var(--color-primary);
+  border-radius: 999px;
+}
+
+#course article {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+#course article:hover,
+#course article:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--color-primary);
+}
+
+#course article a {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 12px;
+}
+
+#course article img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--color-header);
+  border-radius: var(--radius-md);
+}
+
+#course article h3 {
+  padding-inline: 6px;
+  color: var(--color-heading);
+  font-size: 1.05rem;
+}
+
+/* قیمت */
+#course article p {
+  margin-top: auto;
+  padding: 10px 6px 2px;
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-primary);
+  font-weight: 700;
+  text-align: left;
+}
+
+.course-price del {
+  margin-left: 12px;
+  color: var(--color-text);
+  font-weight: 400;
+}
+
+.course-price span {
+  display: inline-block;
+  padding: 0 14px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: 999px;
+}
+
+/* پکیج ویژه فول استک */
+#course article:has(a[href="coursefullstack.html"]) {
+  border: 2px solid var(--color-primary);
+  background: linear-gradient(
+    160deg,
+    rgb(214 185 140 / 0.14),
+    var(--color-card) 55%
+  );
+}
+
+/* ==============================
+   FOOTER (فوتر)
+================================ */
+footer {
+  padding: 40px 12px 20px;
+  background: var(--color-header);
+  border-top: 1px solid var(--color-border);
+  border-radius: 32px 32px 0 0;
+}
+
+#footer {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.about,
+.content {
+  padding: 24px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.content > a {
+  padding: 8px 28px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+}
+
+.content > a:hover {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.content nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.content nav a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-header);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.content nav a:hover {
+  border-color: var(--color-primary);
+}
+
+.content nav img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.copyright {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ==============================
+   RESPONSIVE (ریسپانسیو)
+================================ */
+
+/* تبلت */
+@media (max-width: 900px) {
+  header {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo auth"
+      "nav nav"
+      "search search";
+  }
+
+  .logo {
+    justify-self: start;
+  }
+
+  #course {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #course article:has(a[href="coursefullstack.html"]) {
+    grid-column: 1 / -1;
+  }
+
+  #footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* موبایل */
+@media (max-width: 580px) {
+  header {
+    padding: 14px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "logo"
+      "auth"
+      "nav"
+      "search";
+  }
+
+  .logo {
+    justify-self: center;
+  }
+
+  .auth-buttons a {
+    flex: 1;
+  }
+
+  header nav ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+  }
+
+  #course {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* کاربرانی که انیمیشن کمتر می‌خواهند */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+/* ==============================
+   MOBILE FIX (اصلاح موبایل)
+================================ */
+@media (max-width: 580px) {
+  header,
+  main {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-inline: 8px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  header > * {
+    width: 100%;
+    min-width: 0;
+    margin-inline: 0;
+  }
+
+  .logo {
+    order: 1;
+  }
+  .auth-buttons {
+    order: 2;
+  }
+  header nav {
+    order: 3;
+  }
+  .course-search {
+    order: 4;
+  }
+
+  .logo a {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
