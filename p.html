@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>یه گل برای تو 🌸</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at top, #3b1d4a, #120a1f);
+        font-family: Vazirmatn, Tahoma, sans-serif;
+        overflow: hidden;
+        padding: 20px;
+      }
+      svg {
+        width: min(80vw, 320px);
+        height: auto;
+        overflow: visible;
+      }
+
+      .stem {
+        stroke-dasharray: 220;
+        stroke-dashoffset: 220;
+        animation: draw 1.5s ease forwards;
+      }
+      .leaf,
+      .petal,
+      .center {
+        transform: scale(0);
+        animation: bloom 1s cubic-bezier(0.3, 1.5, 0.5, 1) forwards;
+      }
+      .leaf {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation-delay: 1s;
+      }
+      .center {
+        animation-delay: 2.8s;
+      }
+      .flower {
+        animation: sway 4s ease-in-out 3s infinite;
+        transform-origin: 150px 370px;
+      }
+
+      p {
+        max-width: 420px;
+        margin-top: 20px;
+        color: #ffe4ef;
+        font-size: 1.25rem;
+        line-height: 2.2;
+        text-align: center;
+        opacity: 0;
+        animation: fadeUp 2s ease 3.3s forwards;
+      }
+
+      .falling {
+        position: fixed;
+        top: -40px;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes bloom {
+        to {
+          transform: scale(1);
+        }
+      }
+      @keyframes sway {
+        50% {
+          transform: rotate(3deg);
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg viewBox="0 0 300 380" aria-label="گل">
+      <g class="flower">
+        <path
+          class="stem"
+          d="M150 370 Q135 260 150 150"
+          fill="none"
+          stroke="#4caf6a"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <path
+          class="leaf"
+          d="M144 290 Q90 290 70 240 Q125 235 144 290Z"
+          fill="#4caf6a"
+        />
+        <path
+          class="leaf"
+          d="M143 250 Q195 250 220 205 Q165 195 143 250Z"
+          fill="#62c47f"
+        />
+        <g transform="translate(150 130)">
+          <g id="petals"></g>
+          <circle class="center" r="26" fill="#ffd54f" />
+        </g>
+      </g>
+    </svg>
+
+    <p>
+      ببخشید نمی‌تونستم برات گل بخرم…<br />
+      اما می‌تونستم این سایتو برات طراحی کنم<br />
+      و این احساسو بهت بدم که برات گل خریدم 🌷
+    </p>
+
+    <script>
+      // ساخت گلبرگ‌ها در دو لایه
+      const petals = document.getElementById("petals");
+      const layers = [
+        { count: 10, length: 58, width: 24, color: "#ff6f9f", offset: 0 },
+        { count: 8, length: 40, width: 19, color: "#ff9dbd", offset: 22 },
+      ];
+      let delay = 1.4;
+
+      layers.forEach((layer) => {
+        for (let i = 0; i < layer.count; i++) {
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute(
+            "transform",
+            `rotate(${(i * 360) / layer.count + layer.offset})`,
+          );
+          g.innerHTML = `<ellipse class="petal" cy="${-layer.length}" rx="${layer.width}" ry="${layer.length}" fill="${layer.color}" style="animation-delay:${delay}s; transform-origin:0 0"/>`;
+          petals.appendChild(g);
+          delay += 0.07;
+        }
+      });
+
+      // گلبرگ‌هایی که از بالا می‌ریزن
+      setInterval(() => {
+        const el = document.createElement("span");
+        el.className = "falling";
+        el.textContent = "🌸";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = 12 + Math.random() * 18 + "px";
+        el.style.animationDuration = 5 + Math.random() * 5 + "s";
+        document.body.appendChild(el);
+        el.addEventListener("animationend", () => el.remove());
+      }, 500);
+    </script>
+  </body>
+</html>
